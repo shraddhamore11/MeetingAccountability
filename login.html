@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Login</h2>
+    <input id="username" placeholder="Enter your name">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<script>
+function login() {
+  let username = document.getElementById("username").value;
+
+  if (!username) {
+    alert("Enter your name!");
+    return;
+  }
+
+  // STATIC USER OBJECT
+  let user = {
+    username: username
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
